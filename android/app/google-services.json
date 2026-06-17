@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "997766256000",
+    "project_id": "ai-quiz-master-7109d",
+    "storage_bucket": "ai-quiz-master-7109d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:997766256000:android:cee362a31e1cf611005d65",
+        "android_client_info": {
+          "package_name": "com.quizmaster.ai_quiz_master"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "REDACTED_ANDROID_API_KEY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
