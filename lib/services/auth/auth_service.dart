@@ -4,13 +4,12 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthService {
   final FirebaseAuth _auth;
-  final GoogleSignIn _googleSignIn;
+  GoogleSignIn? _googleSignIn;
 
   AuthService({
     FirebaseAuth? auth,
-    GoogleSignIn? googleSignIn,
-  })  : _auth = auth ?? FirebaseAuth.instance,
-        _googleSignIn = googleSignIn ?? GoogleSignIn();
+    this._googleSignIn,
+  }) : _auth = auth ?? FirebaseAuth.instance;
 
   Future<UserCredential> signUpWithEmail(
       String email, String password, String name) async {
@@ -55,7 +54,8 @@ class AuthService {
 
   Future<UserCredential> signInWithGoogle() async {
     try {
-      final googleUser = await _googleSignIn.signIn();
+      _googleSignIn ??= GoogleSignIn();
+      final googleUser = await _googleSignIn!.signIn();
       if (googleUser == null) throw AuthException('Google sign in cancelled');
       final auth = await googleUser.authentication;
       final credential = GoogleAuthProvider.credential(
@@ -89,7 +89,7 @@ class AuthService {
   Future<void> signOut() async {
     await Future.wait([
       _auth.signOut(),
-      _googleSignIn.signOut(),
+      if (_googleSignIn != null) _googleSignIn!.signOut(),
     ]);
   }
 

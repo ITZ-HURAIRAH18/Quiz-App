@@ -1,9 +1,11 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class ApiConstants {
   ApiConstants._();
 
   static const String baseUrl = 'https://us-central1-ai-quiz-master-7109d.cloudfunctions.net';
   static const String geminiApiBaseUrl = 'https://generativelanguage.googleapis.com/v1beta';
-  static const String geminiApiKey = 'AIzaSyA6YDLiUulXWCrk2UnYbhEzIoc9Cz02h5Y';
+  static String get geminiApiKey => dotenv.env['GEMINI_API_KEY'] ?? '';
 
   static const String generateQuiz = '/generateQuiz';
   static const String generateQuizFeedback = '/generateQuizFeedback';

@@ -85,13 +85,39 @@ class AuthRepository {
       );
       final uid = userCred.user!.uid;
 
-      await _firestoreService.updateDocument(
-        collection: 'users',
-        docId: uid,
-        data: {'lastLogin': fs.Timestamp.now()},
-      );
-
-      return await _fetchUser(uid);
+      final existing = await _firestoreService.getDocument('users', uid);
+      if (!existing.exists) {
+        final now = DateTime.now();
+        final userModel = UserModel(
+          uid: uid,
+          name: userCred.user!.displayName ?? 'User',
+          email: userCred.user!.email ?? email,
+          photoUrl: userCred.user!.photoURL ?? '',
+          xp: 0,
+          level: 1,
+          streak: 0,
+          createdAt: now,
+          lastLogin: now,
+          badges: const [],
+          completedQuizzes: 0,
+          totalCorrect: 0,
+          totalWrong: 0,
+          averageScore: 0.0,
+        );
+        await _firestoreService.createDocument(
+          collection: 'users',
+          docId: uid,
+          data: userModel.toJson(),
+        );
+        return Right(userModel);
+      } else {
+        await _firestoreService.updateDocument(
+          collection: 'users',
+          docId: uid,
+          data: {'lastLogin': fs.Timestamp.now()},
+        );
+        return Right(UserModel.fromJson(existing.data()!));
+      }
     } on fb.FirebaseAuthException catch (e) {
       return Left(
         AuthFailure(

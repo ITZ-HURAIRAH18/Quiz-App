@@ -63,7 +63,7 @@ Provide brief feedback (2-3 sentences) about:
         body: jsonEncode({
           'contents': [{'parts': [{'text': prompt}]}]
         }),
-      );
+      ).timeout(const Duration(seconds: 45));
 
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
@@ -112,7 +112,7 @@ Generate $count questions for $topic at $difficulty level.''';
           'responseMimeType': 'application/json',
         }
       }),
-    );
+    ).timeout(const Duration(seconds: 45));
 
     if (response.statusCode != 200) {
       throw QuizGenerationException('Gemini API returned ${response.statusCode}');
