@@ -90,6 +90,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         widget.questions,
         widget.result.score,
         widget.result.totalQuestions,
+        widget.result.id,
       );
       if (mounted) setState(() { _feedback = feedback; _loadingFeedback = false; });
     } catch (_) {

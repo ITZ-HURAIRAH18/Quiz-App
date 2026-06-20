@@ -45,6 +45,7 @@ class QuizRepository {
         difficulty: difficulty,
         count: count,
         customTopic: customTopic,
+        userId: userId,
       );
 
       final quizId = _uuid.v4();

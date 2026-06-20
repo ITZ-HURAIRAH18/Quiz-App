@@ -17,7 +17,11 @@ class QuizCreationScreen extends ConsumerWidget {
 
     ref.listen(quizProvider, (QuizState? prev, QuizState next) {
       if (prev?.currentQuiz == null && next.currentQuiz != null) {
-        context.push('/quiz/${next.currentQuiz!.id}');
+        final quiz = next.currentQuiz!;
+        context.push('/quiz/${quiz.id}', extra: {
+          'quiz': quiz,
+          'questions': quiz.questions,
+        });
       }
     });
 

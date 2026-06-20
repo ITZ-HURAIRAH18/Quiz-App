@@ -1,59 +1,2391 @@
-Skip to main content
-Firebase logo
-Search for products
-Project Overview
-Settings
-What's new
-Phone Verification
-New
-Project shortcuts
-Authentication
+DDC is about to load 1/2 scripts with pool size = 1000
+ddc_module_loader.js:1015 DDC is about to load 1118/1118 scripts with pool size = 1000
+ This app is linked to the debug service: ws://127.0.0.1:55248/_b4pXC67LG0=/ws
+ddc_module_loader.js:1586 Starting application from main method in: org-dartlang-app:/web_entrypoint.dart.
+_error_dumper_web.dart:15 ══╡ EXCEPTION CAUGHT BY IMAGE RESOURCE SERVICE ╞════════════════════════════════════════════════════
+The following ImageCodecException was thrown resolving an image stream completer:
+Failed to detect image file format using the file header.
+File header was [0x3c 0x21 0x44 0x4f 0x43 0x54 0x59 0x50 0x45 0x20].
+Image source: encoded image bytes
+
+When the exception was thrown, this was the stack:
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/errors.dart 274:3       throw_
+lib/_engine/engine/canvaskit/image.dart 624:5                                     tryDetectImageType
+lib/_engine/engine/canvaskit/image.dart 19:31                                     <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 537:3                _asyncStartSync
+lib/_engine/engine/canvaskit/image.dart 10:18                                     skiaInstantiateImageCodec
+lib/_engine/engine/canvaskit/renderer.dart 201:15                                 <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 537:3                _asyncStartSync
+lib/_engine/engine/canvaskit/renderer.dart 196:20                                 instantiateImageCodec
+lib/ui/painting.dart 765:36                                                       <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 537:3                _asyncStartSync
+lib/ui/painting.dart 757:15                                                       instantiateImageCodecWithSize
+package:flutter/src/painting/binding.dart 147:15                                  instantiateImageCodecWithSize
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+package:flutter/src/painting/_network_image_web.dart 238:18                       <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 618:19               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 643:23               <fn>
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 589:19               <fn>
+dart-sdk/lib/async/zone.dart 962:54                                               runUnary
+dart-sdk/lib/async/future_impl.dart 222:18                                        handleValue
+dart-sdk/lib/async/future_impl.dart 948:44                                        handleValueCallback
+dart-sdk/lib/async/future_impl.dart 977:13                                        _propagateToListeners
+dart-sdk/lib/async/future_impl.dart 720:5                                         [_completeWithValue]
+dart-sdk/lib/async/future_impl.dart 804:7                                         <fn>
+dart-sdk/lib/async/schedule_microtask.dart 40:34                                  _microtaskLoop
+dart-sdk/lib/async/schedule_microtask.dart 49:5                                   _startMicrotaskLoop
+dart-sdk/lib/_internal/js_dev_runtime/private/ddc_runtime/operations.dart 118:77  tear
+dart-sdk/lib/_internal/js_dev_runtime/patch/async_patch.dart 183:69               <fn>
+
+Image provider: NetworkImage("", scale: 1.0, webHtmlElementStrategy: never, headers: null)
+Image key: NetworkImage("", scale: 1.0, webHtmlElementStrategy: never, headers: null)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+dump @ _error_dumper_web.dart:15
+dumpErrorToConsole @ assertions.dart:1026
+(anonymous) @ operations.dart:118
+reportError @ assertions.dart:1193
+reportError @ image_stream.dart:827
+(anonymous) @ _network_image_web.dart:288
+runBinary @ zone.dart:967
+handleError @ future_impl.dart:237
+handleError @ future_impl.dart:960
+_propagateToListeners @ future_impl.dart:981
+(anonymous) @ future_impl.dart:738
+(anonymous) @ future_impl.dart:742
+completeError @ async_patch.dart:506
+_asyncRethrow @ async_patch.dart:577
+(anonymous) @ _network_image_web.dart:129
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:593
+runBinary @ zone.dart:967
+handleError @ future_impl.dart:237
+handleError @ future_impl.dart:960
+_propagateToListeners @ future_impl.dart:981
+(anonymous) @ future_impl.dart:738
+(anonymous) @ future_impl.dart:742
+completeError @ async_patch.dart:506
+_asyncRethrow @ async_patch.dart:577
+(anonymous) @ painting.dart:784
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:593
+runBinary @ zone.dart:967
+handleError @ future_impl.dart:237
+handleError @ future_impl.dart:960
+_propagateToListeners @ future_impl.dart:981
+(anonymous) @ future_impl.dart:738
+(anonymous) @ future_impl.dart:832
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask @ zone.dart:982
+(anonymous) @ future_impl.dart:803
+(anonymous) @ future_impl.dart:763
+complete @ future_impl.dart:98
+(anonymous) @ _network_image_web.dart:212
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+XMLHttpRequest.send
+(anonymous) @ _network_image_web.dart:228
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ _network_image_web.dart:185
+(anonymous) @ _network_image_web.dart:134
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ _network_image_web.dart:135
+(anonymous) @ _network_image_web.dart:171
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ _network_image_web.dart:126
+loadImage @ _network_image_web.dart:108
+(anonymous) @ image_provider.dart:546
+putIfAbsent @ image_cache.dart:368
+resolveStreamForKey @ image_provider.dart:543
+(anonymous) @ image_provider.dart:383
+(anonymous) @ image_provider.dart:499
+(anonymous) @ synchronous_future.dart:44
+then @ synchronous_future.dart:46
+(anonymous) @ image_provider.dart:495
+resolve @ image_provider.dart:380
+paint @ decoration_image.dart:373
+(anonymous) @ box_decoration.dart:560
+paint @ box_decoration.dart:577
+paint @ proxy_box.dart:2482
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+defaultPaint @ box.dart:3368
+paint @ flex.dart:1402
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ sliver_multi_box_adaptor.dart:742
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ sliver_padding.dart:270
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+(anonymous) @ viewport.dart:999
+(anonymous) @ operations.dart:118
+pushLayer @ object.dart:522
+pushClipRect @ object.dart:589
+paint @ viewport.dart:974
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+paint @ custom_paint.dart:644
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+defaultPaint @ box.dart:3368
+paintStack @ stack.dart:713
+paint @ stack.dart:729
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+defaultPaint @ box.dart:3368
+paint @ custom_layout.dart:422
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+paint @ material.dart:634
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ proxy_box.dart:2252
+pushClipRRect @ object.dart:626
+paint @ proxy_box.dart:2239
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+paint @ proxy_box.dart:1079
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+paint @ proxy_box.dart:3943
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ overlay.dart:1159
+(anonymous) @ operations.dart:173
+pushLayer @ object.dart:522
+pushClipRect @ object.dart:589
+paint @ overlay.dart:1532
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+defaultPaint @ box.dart:3368
+paint @ custom_layout.dart:422
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+paint @ material.dart:634
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ proxy_box.dart:2252
+pushClipRRect @ object.dart:626
+paint @ proxy_box.dart:2239
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+paintChild @ object.dart:265
+paint @ proxy_box.dart:143
+(anonymous) @ object.dart:3568
+_repaintCompositedChild @ object.dart:180
+repaintCompositedChild @ object.dart:125
+(anonymous) @ object.dart:276
+paintChild @ object.dart:257
+paint @ proxy_box.dart:143
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+ensureVisualUpdate @ binding.dart:910
+(anonymous) @ binding.dart:1459
+(anonymous) @ operations.dart:118
+scheduleBuildFor @ framework.dart:2987
+markNeedsBuild @ framework.dart:5390
+setState @ framework.dart:1219
+handleStatesControllerChange @ button_style_button.dart:326
+(anonymous) @ operations.dart:118
+notifyListeners @ change_notifier.dart:435
+update @ widget_state.dart:1149
+(anonymous) @ ink_well.dart:1206
+handleAnyTapDown @ ink_well.dart:1171
+handleTapDown @ ink_well.dart:1175
+(anonymous) @ operations.dart:118
+(anonymous) @ tap.dart:730
+invokeCallback @ recognizer.dart:345
+handleTapDown @ tap.dart:730
+(anonymous) @ tap.dart:374
+acceptGesture @ tap.dart:351
+(anonymous) @ arena.dart:275
+(anonymous) @ arena.dart:255
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask$ @ schedule_microtask.dart:150
+(anonymous) @ arena.dart:255
+close @ arena.dart:141
+handleEvent @ binding.dart:530
+dispatchEvent @ binding.dart:498
+dispatchEvent @ binding.dart:473
+(anonymous) @ binding.dart:437
+handlePointerEvent @ binding.dart:394
+(anonymous) @ binding.dart:341
+(anonymous) @ binding.dart:308
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnPointerDataPacket @ platform_dispatcher.dart:295
+(anonymous) @ pointer_binding.dart:466
+onPointerData @ pointer_binding.dart:248
+(anonymous) @ operations.dart:118
+(anonymous) @ pointer_binding.dart:1058
+(anonymous) @ pointer_binding.dart:1027
+loggedHandler @ pointer_binding.dart:600
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+dom.dart:188 Could not find a set of Noto fonts to display all missing characters. Please add a font asset for the missing characters. See: https://docs.flutter.dev/cookbook/design/fonts
+DomConsole$124warn @ dom.dart:188
+(anonymous) @ dom.dart:188
+findFontsForMissingCodePoints @ font_fallbacks.dart:236
+(anonymous) @ font_fallbacks.dart:148
+(anonymous) @ font_fallbacks.dart:129
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ font_fallbacks.dart:131
+(anonymous) @ future.dart:440
+(anonymous) @ isolate_helper.dart:47
+setTimeout
+hasTimer @ isolate_helper.dart:54
+(anonymous) @ async_patch.dart:194
+createTimer @ zone.dart:986
+(anonymous) @ timer.dart:46
+delayed @ future.dart:434
+addMissingCodePoints @ font_fallbacks.dart:128
+ensureFontsSupportText @ font_fallbacks.dart:120
+addText @ text.dart:1147
+build @ text_span.dart:298
+(anonymous) @ text_painter.dart:1203
+layout @ text_painter.dart:1264
+(anonymous) @ paragraph.dart:878
+(anonymous) @ paragraph.dart:878
+performLayout @ paragraph.dart:943
+layout @ object.dart:2907
+layoutChild @ layout_helper.dart:62
+(anonymous) @ operations.dart:118
+(anonymous) @ flex.dart:1237
+performLayout @ flex.dart:1329
+layout @ object.dart:2907
+layoutChild @ layout_helper.dart:62
+(anonymous) @ operations.dart:118
+(anonymous) @ flex.dart:1275
+performLayout @ flex.dart:1329
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ sliver_list.dart:209
+layout @ object.dart:2907
+performLayout @ sliver_padding.dart:133
+performLayout @ sliver_padding.dart:368
+layout @ object.dart:2907
+layoutChildSequence @ viewport.dart:821
+(anonymous) @ viewport.dart:1831
+performLayout @ viewport.dart:1724
+(anonymous) @ object.dart:2755
+flushLayout @ object.dart:1174
+flushLayout @ object.dart:1187
+drawFrame @ binding.dart:643
+drawFrame @ binding.dart:1573
+(anonymous) @ binding.dart:509
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+handleDrawFrame @ binding.dart:1345
+(anonymous) @ binding.dart:1198
+(anonymous) @ operations.dart:118
+invoke @ platform_dispatcher.dart:1700
+invokeOnDrawFrame @ platform_dispatcher.dart:268
+(anonymous) @ frame_service.dart:209
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleFrameCallback @ binding.dart:614
+(anonymous) @ object.dart:4712
+(anonymous) @ operations.dart:118
+notifyListeners @ binding.dart:193
+(anonymous) @ binding.dart:182
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:589
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+(anonymous) @ future_impl.dart:804
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask @ zone.dart:982
+(anonymous) @ future_impl.dart:803
+(anonymous) @ future_impl.dart:763
+complete @ async_patch.dart:494
+_asyncReturn @ async_patch.dart:566
+(anonymous) @ binding.dart:181
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+handleSystemMessage @ binding.dart:173
+(anonymous) @ binding.dart:177
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+handleSystemMessage @ binding.dart:176
+(anonymous) @ binding.dart:55
+(anonymous) @ platform_channel.dart:258
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ platform_channel.dart:258
+(anonymous) @ binding.dart:663
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ binding.dart:662
+invoke2 @ platform_dispatcher.dart:1730
+(anonymous) @ channel_buffers.dart:25
+push @ channel_buffers.dart:70
+push @ channel_buffers.dart:136
+invokeOnPlatformMessage @ platform_dispatcher.dart:419
+(anonymous) @ font_change_util.dart:23
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+(anonymous) @ font_change_util.dart:21
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ font_change_util.dart:17
+(anonymous) @ font_fallbacks.dart:488
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:589
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+(anonymous) @ future.dart:554
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+complete @ async_patch.dart:499
+_asyncReturn @ async_patch.dart:566
+(anonymous) @ font_fallbacks.dart:471
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:589
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+complete @ async_patch.dart:499
+_asyncReturn @ async_patch.dart:566
+(anonymous) @ fonts.dart:292
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:589
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+(anonymous) @ future_impl.dart:804
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask @ zone.dart:982
+(anonymous) @ future_impl.dart:803
+(anonymous) @ future_impl.dart:763
+complete @ future_impl.dart:98
+(anonymous) @ js_util_patch.dart:573
+Promise.then
+promiseToFuture @ js_util_patch.dart:592
+JSPromiseToFuture$124get$35toDart @ js_interop_patch.dart:201
+DomResponse$124arrayBuffer @ dom.dart:1519
+asByteBuffer @ dom.dart:1411
+HttpFetchResponseExtension$124asByteBuffer @ dom.dart:1286
+(anonymous) @ dom.dart:1229
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:589
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+complete @ async_patch.dart:499
+_asyncReturn @ async_patch.dart:566
+(anonymous) @ dom.dart:1196
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+(anonymous) @ async_patch.dart:589
+runUnary @ zone.dart:962
+handleValue @ future_impl.dart:222
+handleValueCallback @ future_impl.dart:948
+_propagateToListeners @ future_impl.dart:977
+(anonymous) @ future_impl.dart:720
+(anonymous) @ future_impl.dart:804
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask @ zone.dart:982
+(anonymous) @ future_impl.dart:803
+(anonymous) @ future_impl.dart:763
+complete @ future_impl.dart:98
+(anonymous) @ js_util_patch.dart:573
+Promise.then
+promiseToFuture @ js_util_patch.dart:592
+JSPromiseToFuture$124get$35toDart @ js_interop_patch.dart:201
+rawHttpGet @ dom.dart:1164
+(anonymous) @ dom.dart:1191
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+httpFetch @ dom.dart:1183
+(anonymous) @ dom.dart:1228
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+httpFetchByteBuffer @ dom.dart:1227
+(anonymous) @ fonts.dart:283
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+loadFallbackFont @ fonts.dart:282
+(anonymous) @ font_fallbacks.dart:463
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ font_fallbacks.dart:471
+(anonymous) @ future.dart:260
+(anonymous) @ isolate_helper.dart:47
+setTimeout
+hasTimer @ isolate_helper.dart:54
+(anonymous) @ async_patch.dart:194
+createTimer @ zone.dart:986
+(anonymous) @ timer.dart:46
+run @ timer.dart:107
+new @ future.dart:257
+(anonymous) @ font_fallbacks.dart:459
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+startDownloads @ font_fallbacks.dart:455
+(anonymous) @ operations.dart:118
+(anonymous) @ isolate_helper.dart:47
+setTimeout
+hasTimer @ isolate_helper.dart:54
+(anonymous) @ async_patch.dart:194
+createTimer @ zone.dart:986
+(anonymous) @ timer.dart:46
+run @ timer.dart:107
+add @ font_fallbacks.dart:451
+(anonymous) @ operations.dart:118
+(anonymous) @ js_array.dart:219
+findFontsForMissingCodePoints @ font_fallbacks.dart:230
+(anonymous) @ font_fallbacks.dart:148
+(anonymous) @ font_fallbacks.dart:129
+(anonymous) @ async_patch.dart:618
+(anonymous) @ async_patch.dart:643
+_asyncStartSync @ async_patch.dart:537
+(anonymous) @ font_fallbacks.dart:131
+(anonymous) @ future.dart:440
+(anonymous) @ isolate_helper.dart:47
+setTimeout
+hasTimer @ isolate_helper.dart:54
+(anonymous) @ async_patch.dart:194
+createTimer @ zone.dart:986
+(anonymous) @ timer.dart:46
+delayed @ future.dart:434
+addMissingCodePoints @ font_fallbacks.dart:128
+ensureFontsSupportText @ font_fallbacks.dart:120
+addText @ text.dart:1147
+build @ text_span.dart:298
+(anonymous) @ text_painter.dart:1203
+layout @ text_painter.dart:1264
+(anonymous) @ paragraph.dart:878
+(anonymous) @ paragraph.dart:878
+performLayout @ paragraph.dart:943
+layout @ object.dart:2907
+layoutChild @ layout_helper.dart:62
+(anonymous) @ operations.dart:118
+(anonymous) @ flex.dart:1237
+performLayout @ flex.dart:1329
+layout @ object.dart:2907
+layoutChild @ layout_helper.dart:62
+(anonymous) @ operations.dart:118
+(anonymous) @ flex.dart:1275
+performLayout @ flex.dart:1329
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ sliver_list.dart:209
+layout @ object.dart:2907
+performLayout @ sliver_padding.dart:133
+performLayout @ sliver_padding.dart:368
+layout @ object.dart:2907
+layoutChildSequence @ viewport.dart:821
+(anonymous) @ viewport.dart:1831
+performLayout @ viewport.dart:1724
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+performLayout @ custom_paint.dart:574
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+layoutChild @ layout_helper.dart:62
+(anonymous) @ operations.dart:118
+(anonymous) @ stack.dart:647
+performLayout @ stack.dart:682
+layout @ object.dart:2907
+layoutChild @ custom_layout.dart:180
+performLayout @ scaffold.dart:1113
+(anonymous) @ custom_layout.dart:246
+performLayout @ custom_layout.dart:417
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+performLayout @ proxy_box.dart:1549
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+performLayout @ proxy_box.dart:3923
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+layoutChild @ overlay.dart:1124
+performLayout @ overlay.dart:1481
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+layoutChild @ custom_layout.dart:180
+performLayout @ scaffold.dart:1113
+(anonymous) @ custom_layout.dart:246
+performLayout @ custom_layout.dart:417
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+performLayout @ proxy_box.dart:1549
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+performLayout @ proxy_box.dart:3921
+layout @ object.dart:2907
+(anonymous) @ proxy_box.dart:118
+performLayout @ proxy_box.dart:118
+layout @ object.dart:2907
+layoutChild @ overlay.dart:1124
+performLayout @ overlay.dart:1481
+(anonymous) @ object.dart:2755
+flushLayout @ object.dart:1174
+flushLayout @ object.dart:1187
+drawFrame @ binding.dart:643
+drawFrame @ binding.dart:1573
+(anonymous) @ binding.dart:509
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+handleDrawFrame @ binding.dart:1345
+(anonymous) @ binding.dart:1198
+(anonymous) @ operations.dart:118
+invoke @ platform_dispatcher.dart:1700
+invokeOnDrawFrame @ platform_dispatcher.dart:268
+(anonymous) @ frame_service.dart:209
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+ensureVisualUpdate @ binding.dart:910
+(anonymous) @ binding.dart:1459
+(anonymous) @ operations.dart:118
+scheduleBuildFor @ framework.dart:2987
+markNeedsBuild @ framework.dart:5390
+setState @ framework.dart:1219
+handleStatesControllerChange @ button_style_button.dart:326
+(anonymous) @ operations.dart:118
+notifyListeners @ change_notifier.dart:435
+update @ widget_state.dart:1149
+(anonymous) @ ink_well.dart:1206
+handleAnyTapDown @ ink_well.dart:1171
+handleTapDown @ ink_well.dart:1175
+(anonymous) @ operations.dart:118
+(anonymous) @ tap.dart:730
+invokeCallback @ recognizer.dart:345
+handleTapDown @ tap.dart:730
+(anonymous) @ tap.dart:374
+acceptGesture @ tap.dart:351
+(anonymous) @ arena.dart:275
+(anonymous) @ arena.dart:255
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask$ @ schedule_microtask.dart:150
+(anonymous) @ arena.dart:255
+close @ arena.dart:141
+handleEvent @ binding.dart:530
+dispatchEvent @ binding.dart:498
+dispatchEvent @ binding.dart:473
+(anonymous) @ binding.dart:437
+handlePointerEvent @ binding.dart:394
+(anonymous) @ binding.dart:341
+(anonymous) @ binding.dart:308
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnPointerDataPacket @ platform_dispatcher.dart:295
+(anonymous) @ pointer_binding.dart:466
+onPointerData @ pointer_binding.dart:248
+(anonymous) @ operations.dart:118
+(anonymous) @ pointer_binding.dart:1058
+(anonymous) @ pointer_binding.dart:1027
+loggedHandler @ pointer_binding.dart:600
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+_error_dumper_web.dart:15 Another exception was thrown: At least listener of the StateNotifier Instance of 'QuizSessionNotifier' threw an exception
+dump @ _error_dumper_web.dart:15
+dumpErrorToConsole @ assertions.dart:1040
+(anonymous) @ operations.dart:118
+reportError @ assertions.dart:1193
+_reportException @ framework.dart:7398
+performRebuild @ framework.dart:5826
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+mount @ framework.dart:7115
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+updateChild @ framework.dart:4059
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+(anonymous) @ framework.dart:5799
+(anonymous) @ framework.dart:5973
+mount @ framework.dart:5793
+inflateWidget @ framework.dart:4587
+inflateWidget @ framework.dart:7264
+updateChild @ framework.dart:4059
+updateChildren @ framework.dart:4255
+update @ framework.dart:7295
+updateChild @ framework.dart:4037
+performRebuild @ framework.dart:5841
+performRebuild @ framework.dart:5982
+rebuild @ framework.dart:5529
+update @ framework.dart:6007
+updateChild @ framework.dart:4037
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+update @ framework.dart:6149
+updateChild @ framework.dart:4037
+performRebuild @ framework.dart:5841
+rebuild @ framework.dart:5529
+update @ framework.dart:6149
+update @ inherited_notifier.dart:108
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+scheduleTick @ ticker.dart:296
+(anonymous) @ ticker.dart:282
+(anonymous) @ operations.dart:118
+(anonymous) @ binding.dart:1430
+(anonymous) @ binding.dart:1263
+(anonymous) @ linked_hash_map.dart:21
+handleBeginFrame @ binding.dart:1261
+(anonymous) @ binding.dart:1177
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnBeginFrame @ platform_dispatcher.dart:245
+(anonymous) @ frame_service.dart:190
+(anonymous) @ frame_service.dart:117
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+requestAnimationFrame
+DomWindow$124requestAnimationFrame @ dom.dart:160
+scheduleFrame @ frame_service.dart:91
+scheduleFrame @ platform_dispatcher.dart:696
+scheduleFrame @ binding.dart:957
+ensureVisualUpdate @ binding.dart:910
+(anonymous) @ binding.dart:1459
+(anonymous) @ operations.dart:118
+scheduleBuildFor @ framework.dart:2987
+markNeedsBuild @ framework.dart:5390
+setState @ framework.dart:1219
+handleStatesControllerChange @ button_style_button.dart:326
+(anonymous) @ operations.dart:118
+notifyListeners @ change_notifier.dart:435
+update @ widget_state.dart:1149
+(anonymous) @ ink_well.dart:1206
+handleAnyTapDown @ ink_well.dart:1171
+handleTapDown @ ink_well.dart:1175
+(anonymous) @ operations.dart:118
+(anonymous) @ tap.dart:730
+invokeCallback @ recognizer.dart:345
+handleTapDown @ tap.dart:730
+(anonymous) @ tap.dart:374
+acceptGesture @ tap.dart:351
+(anonymous) @ arena.dart:275
+(anonymous) @ arena.dart:255
+(anonymous) @ schedule_microtask.dart:40
+_startMicrotaskLoop @ schedule_microtask.dart:49
+(anonymous) @ operations.dart:118
+(anonymous) @ async_patch.dart:183
+Promise.then
+_scheduleImmediateWithPromise @ async_patch.dart:182
+_scheduleImmediate @ async_patch.dart:155
+_scheduleAsyncCallback @ schedule_microtask.dart:70
+_rootScheduleMicrotask @ zone_root.dart:133
+scheduleMicrotask$ @ schedule_microtask.dart:150
+(anonymous) @ arena.dart:255
+close @ arena.dart:141
+handleEvent @ binding.dart:530
+dispatchEvent @ binding.dart:498
+dispatchEvent @ binding.dart:473
+(anonymous) @ binding.dart:437
+handlePointerEvent @ binding.dart:394
+(anonymous) @ binding.dart:341
+(anonymous) @ binding.dart:308
+(anonymous) @ operations.dart:118
+invoke1 @ platform_dispatcher.dart:1715
+invokeOnPointerDataPacket @ platform_dispatcher.dart:295
+(anonymous) @ pointer_binding.dart:466
+onPointerData @ pointer_binding.dart:248
+(anonymous) @ operations.dart:118
+(anonymous) @ pointer_binding.dart:1058
+(anonymous) @ pointer_binding.dart:1027
+loggedHandler @ pointer_binding.dart:600
+runUnary @ zone.dart:962
+(anonymous) @ zone.dart:917
+_callDartFunctionFast1 @ js_allow_interop_patch.dart:218
+(anonymous) @ js_allow_interop_patch.dart:78
+errors.dart:274 Uncaught (in promise) DartError: Tried to modify a provider while the widget tree was building.
+If you are encountering this error, chances are you tried to modify a provider
+in a widget life-cycle, such as but not limited to:
+- build
+- initState
+- dispose
+- didUpdateWidget
+- didChangeDependencies
+
+Modifying a provider inside those life-cycles is not allowed, as it could
+lead to an inconsistent UI state. For example, two widgets could listen to the
+same provider, but incorrectly receive different states.
 
 
-Storage
+To fix this problem, you have one of two solutions:
+- (preferred) Move the logic for modifying your provider outside of a widget
+  life-cycle. For example, maybe you could update your provider inside a button's
+  onPressed instead.
 
-
-Firestore
-
-
-Product categories
-Databases & Storage
-Security
-AI services
-Hosting & Serverless
-DevOps & Engagement
-Analytics
-Billing plan:Spark
-No-cost ($0/month)
-ai-quiz-master
-Authentication
-Authentication
-Users
-Sign-in method
-Templates
-Usage
-Settings
-Extensions
-caution:
-'Sign in with Google' is recommended to reduce password-related vulnerabilities and enhance security.
-Sign-in providers
-Provider	Status	Edit
- Email/Password	
-Enabled	
-Advanced
-SMS Multi-factor Authentication
-Allow your users to add an extra layer of security to their account. Once enabled, integrated and configured, users can sign in to their account in two steps, using SMS. Learn more
-
-tip:
-MFA and other advanced features are available with Identity Platform, Google Cloud's complete customer identity solution built in partnership with Firebase. This upgrade is available on both the Spark and Blaze plans.
-Supercharge your development! Try Cloud Shell to access the built-in Firebase CLI and run Firebase emulators directly in a virtual machine.
-Phone Number Verification is a fast and secure method for verifying user phone numbers
-Phone Number Verification is a fast and secure method for verifying user phone numbers
-Upgrade to Firebase Auth with Identity Platform to access this feature. Learn more
-Upgrade to Firebase Auth with Identity Platform to access this feature. Learn more
-
-
-
-email and passwrod enable but still erorr 
-
-
+- Delay your modification, such as by encapsulating the modification
+  in a `Future(() {...})`.
+  This will perform your update after the widget tree is done building.
+    at Object.throw_ [as throw] (errors.dart:274:3)
+    at [_debugCanModifyProviders] (framework.dart:349:7)
+    at tear (operations.dart:118:77)
+    at element.dart:488:34
+    at [_notifyListeners] (element.dart:489:16)
+    at state_notifier_provider.StateNotifierProviderElement.__.setState (element.dart:140:7)
+    at tear (operations.dart:118:77)
+    at set state (state_notifier.dart:227:23)
+    at quiz_session_provider.QuizSessionNotifier.new.setQuiz (quiz_session_provider.dart:66:5)
+    at quiz_screen._QuizScreenState.new.build (quiz_screen.dart:127:38)
+    at consumer.ConsumerStatefulElement.new.build (framework.dart:5931:27)
+    at consumer.ConsumerStatefulElement.new.build (consumer.dart:539:20)
+    at consumer.ConsumerStatefulElement.new.performRebuild (framework.dart:5817:15)
+    at consumer.ConsumerStatefulElement.new.performRebuild (framework.dart:5982:11)
+    at consumer.ConsumerStatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at consumer.ConsumerStatefulElement.new.mount (framework.dart:5793:5)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at framework.StatelessElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatelessElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatelessElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatelessElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.StatelessElement.new.mount (framework.dart:5793:5)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at inherited_notifier._InheritedNotifierElement.new.inflateWidget (framework.dart:4587:19)
+    at inherited_notifier._InheritedNotifierElement.new.updateChild (framework.dart:4059:18)
+    at inherited_notifier._InheritedNotifierElement.new.performRebuild (framework.dart:5841:16)
+    at inherited_notifier._InheritedNotifierElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at inherited_notifier._InheritedNotifierElement.new.mount (framework.dart:5793:5)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.InheritedElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.InheritedElement.new.updateChild (framework.dart:4059:18)
+    at framework.InheritedElement.new.performRebuild (framework.dart:5841:16)
+    at framework.InheritedElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.InheritedElement.new.mount (framework.dart:5793:5)
+    at framework.InheritedElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.InheritedElement.new.updateChild (framework.dart:4059:18)
+    at framework.InheritedElement.new.performRebuild (framework.dart:5841:16)
+    at framework.InheritedElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.InheritedElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.StatelessElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatelessElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatelessElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatelessElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.StatelessElement.new.mount (framework.dart:5793:5)
+    at framework.StatelessElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatelessElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatelessElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatelessElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.StatelessElement.new.mount (framework.dart:5793:5)
+    at basic._OffstageElement.new.inflateWidget (framework.dart:4587:19)
+    at basic._OffstageElement.new.updateChild (framework.dart:4059:18)
+    at basic._OffstageElement.new.mount (framework.dart:7115:14)
+    at inherited_model.InheritedModelElement.new.inflateWidget (framework.dart:4587:19)
+    at inherited_model.InheritedModelElement.new.updateChild (framework.dart:4059:18)
+    at inherited_model.InheritedModelElement.new.performRebuild (framework.dart:5841:16)
+    at inherited_model.InheritedModelElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at inherited_model.InheritedModelElement.new.mount (framework.dart:5793:5)
+    at framework.InheritedElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.InheritedElement.new.updateChild (framework.dart:4059:18)
+    at framework.InheritedElement.new.performRebuild (framework.dart:5841:16)
+    at framework.InheritedElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.InheritedElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.SingleChildRenderObjectElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.SingleChildRenderObjectElement.new.updateChild (framework.dart:4059:18)
+    at framework.SingleChildRenderObjectElement.new.mount (framework.dart:7115:14)
+    at framework.StatelessElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatelessElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatelessElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatelessElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.StatelessElement.new.mount (framework.dart:5793:5)
+    at framework.InheritedElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.InheritedElement.new.updateChild (framework.dart:4059:18)
+    at framework.InheritedElement.new.performRebuild (framework.dart:5841:16)
+    at framework.InheritedElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.InheritedElement.new.mount (framework.dart:5793:5)
+    at framework.InheritedElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.InheritedElement.new.updateChild (framework.dart:4059:18)
+    at framework.InheritedElement.new.performRebuild (framework.dart:5841:16)
+    at framework.InheritedElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at framework.InheritedElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at framework.StatefulElement.new.inflateWidget (framework.dart:4587:19)
+    at framework.StatefulElement.new.updateChild (framework.dart:4059:18)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5841:16)
+    at framework.StatefulElement.new.performRebuild (framework.dart:5982:11)
+    at framework.StatefulElement.new.rebuild (framework.dart:5529:7)
+    at [_firstBuild] (framework.dart:5799:5)
+    at [_firstBuild] (framework.dart:5973:11)
+    at framework.StatefulElement.new.mount (framework.dart:5793:5)
+    at overlay._TheaterElement.new.inflateWidget (framework.dart:4587:19)
+    at overlay._TheaterElement.new.inflateWidget (framework.dart:7264:36)
+    at overlay._TheaterElement.new.updateChild (

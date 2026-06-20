@@ -1,8 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../models/quiz_model.dart';
-import '../../models/question_model.dart';
 import '../../models/quiz_result_model.dart';
 import '../../repositories/quiz_repository.dart';
 import '../providers.dart';
@@ -26,7 +24,7 @@ class QuizSessionState {
     this.remainingSeconds = 0,
     this.isCompleted = false,
     this.result,
-    this.isLoading = false,
+    this.isLoading = true,
     this.error,
   });
 
@@ -63,18 +61,34 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
       : _quizRepository = quizRepository,
         super(const QuizSessionState());
 
+  void setQuiz(QuizModel quiz) {
+    final timeLimitMinutes = _getTimeLimit(quiz.questionCount);
+    state = state.copyWith(
+      quiz: quiz,
+      remainingSeconds: timeLimitMinutes * 60,
+      isLoading: false,
+    );
+  }
+
   Future<void> loadQuiz(String quizId) async {
     state = state.copyWith(isLoading: true, clearError: true);
     try {
       final result = await _quizRepository.getCachedQuiz(quizId);
       if (result.isRight) {
         final quiz = result.right;
-        final timeLimitMinutes = _getTimeLimit(quiz?.questionCount ?? 0);
-        state = state.copyWith(
-          quiz: quiz,
-          remainingSeconds: timeLimitMinutes * 60,
-          isLoading: false,
-        );
+        if (quiz != null) {
+          final timeLimitMinutes = _getTimeLimit(quiz.questionCount);
+          state = state.copyWith(
+            quiz: quiz,
+            remainingSeconds: timeLimitMinutes * 60,
+            isLoading: false,
+          );
+        } else {
+          state = state.copyWith(
+            isLoading: false,
+            error: 'Quiz not found',
+          );
+        }
       } else {
         state = state.copyWith(
           isLoading: false,
@@ -172,7 +186,7 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
     final result = QuizResultModel(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       quizId: quiz.id,
-      userId: '',
+      userId: quiz.userId,
       category: quiz.category,
       difficulty: quiz.difficulty,
       score: correctCount,
@@ -209,10 +223,8 @@ class QuizSessionNotifier extends StateNotifier<QuizSessionState> {
 final quizSessionProvider =
     StateNotifierProvider.family<QuizSessionNotifier, QuizSessionState, String>(
   (ref, quizId) {
-    final notifier = QuizSessionNotifier(
+    return QuizSessionNotifier(
       quizRepository: ref.read(quizRepositoryProvider),
     );
-    notifier.loadQuiz(quizId);
-    return notifier;
   },
 );

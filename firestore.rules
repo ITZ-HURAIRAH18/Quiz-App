@@ -87,6 +87,11 @@ service cloud.firestore {
       allow write: if isAdmin();
     }
 
+    // Quiz cache collection (written by Cloud Functions with admin SDK)
+    match /quizCache/{cacheKey} {
+      allow read, write: if isAuthenticated();
+    }
+
     // Rate limiting collection
     match /rateLimits/{userId} {
       allow read, write: if isOwner(userId);

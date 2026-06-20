@@ -76,8 +76,8 @@ class _WelcomeSection extends StatelessWidget {
           radius: 26,
           backgroundColor: AppColors.primaryContainer,
           backgroundImage:
-              photoUrl != null ? NetworkImage(photoUrl!) : null,
-          child: photoUrl == null
+              (photoUrl != null && photoUrl!.isNotEmpty) ? NetworkImage(photoUrl!) : null,
+          child: (photoUrl == null || photoUrl!.isEmpty)
               ? Text(
                   initials,
                   style: const TextStyle(

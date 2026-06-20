@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart' as fb;
 import 'package:cloud_firestore/cloud_firestore.dart' as fs;
+import 'package:firebase_core/firebase_core.dart';
 
 import '../core/errors/failure.dart';
 import '../models/user_model.dart';
@@ -64,10 +65,18 @@ class AuthRepository {
           stackTrace: StackTrace.current,
         ),
       );
+    } on FirebaseException catch (e) {
+      return Left(
+        AuthFailure(
+          message: _mapFirestoreErrorMessage(e.code),
+          code: e.code,
+          stackTrace: StackTrace.current,
+        ),
+      );
     } catch (e, s) {
       return Left(
         AuthFailure(
-          message: e.toString(),
+          message: 'Connection error. Please check your internet and try again.',
           stackTrace: s,
         ),
       );
@@ -126,10 +135,18 @@ class AuthRepository {
           stackTrace: StackTrace.current,
         ),
       );
+    } on FirebaseException catch (e) {
+      return Left(
+        AuthFailure(
+          message: _mapFirestoreErrorMessage(e.code),
+          code: e.code,
+          stackTrace: StackTrace.current,
+        ),
+      );
     } catch (e, s) {
       return Left(
         AuthFailure(
-          message: e.toString(),
+          message: 'Connection error. Please check your internet and try again.',
           stackTrace: s,
         ),
       );
@@ -185,10 +202,18 @@ class AuthRepository {
           stackTrace: StackTrace.current,
         ),
       );
+    } on FirebaseException catch (e) {
+      return Left(
+        AuthFailure(
+          message: _mapFirestoreErrorMessage(e.code),
+          code: e.code,
+          stackTrace: StackTrace.current,
+        ),
+      );
     } catch (e, s) {
       return Left(
         AuthFailure(
-          message: e.toString(),
+          message: 'Connection error. Please check your internet and try again.',
           stackTrace: s,
         ),
       );
@@ -244,10 +269,18 @@ class AuthRepository {
           stackTrace: StackTrace.current,
         ),
       );
+    } on FirebaseException catch (e) {
+      return Left(
+        AuthFailure(
+          message: _mapFirestoreErrorMessage(e.code),
+          code: e.code,
+          stackTrace: StackTrace.current,
+        ),
+      );
     } catch (e, s) {
       return Left(
         AuthFailure(
-          message: e.toString(),
+          message: 'Connection error. Please check your internet and try again.',
           stackTrace: s,
         ),
       );
@@ -398,6 +431,21 @@ class AuthRepository {
         return 'Invalid email or password';
       default:
         return 'Authentication failed. Please try again';
+    }
+  }
+
+  String _mapFirestoreErrorMessage(String code) {
+    switch (code) {
+      case 'unavailable':
+        return 'Cannot connect to database. Make sure Firestore is created in Firebase Console → Firestore → Create database.';
+      case 'permission-denied':
+        return 'Access denied. Please sign out and sign in again.';
+      case 'not-found':
+        return 'Data not found.';
+      case 'deadline-exceeded':
+        return 'Request timed out. Check your connection.';
+      default:
+        return 'Database error. Please try again.';
     }
   }
 }

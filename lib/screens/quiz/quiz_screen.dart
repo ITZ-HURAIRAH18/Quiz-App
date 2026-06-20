@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:ai_quiz_master/core/theme/app_colors.dart';
 import 'package:ai_quiz_master/core/utils/extensions.dart';
+import 'package:ai_quiz_master/models/quiz_model.dart';
 import 'package:ai_quiz_master/models/question_model.dart';
 import 'package:ai_quiz_master/providers/quiz/quiz_session_provider.dart';
 
@@ -25,10 +26,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   Timer? _timerTicker;
   int _remainingSeconds = 0;
   int _totalSeconds = 0;
+  bool _initialized = false;
 
   @override
   void initState() {
     super.initState();
+    _quizId = widget.quizId;
     _pageController = PageController();
     _questionAnimController = AnimationController(
       vsync: this,
@@ -44,7 +47,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _quizId = widget.quizId;
   }
 
   @override
@@ -118,6 +120,21 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   Widget build(BuildContext context) {
     final state = ref.watch(quizSessionProvider(_quizId));
 
+    if (!_initialized) {
+      _initialized = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final extra = GoRouterState.of(context).extra as Map<String, dynamic>?;
+        if (extra != null && extra.containsKey('quiz')) {
+          ref.read(quizSessionProvider(_quizId).notifier).setQuiz(
+            extra['quiz'] as QuizModel,
+          );
+        } else {
+          ref.read(quizSessionProvider(_quizId).notifier).loadQuiz(_quizId);
+        }
+      });
+    }
+
     if (state.isLoading) {
       return const Scaffold(
         body: Center(child: CircularProgressIndicator()),
@@ -147,10 +164,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                 ),
                 const SizedBox(height: 24),
                 ElevatedButton.icon(
-                  onPressed: () => ref.invalidate(quizSessionProvider(_quizId)),
+                  onPressed: () {
+                    _initialized = false;
+                    ref.invalidate(quizSessionProvider(_quizId));
+                  },
                   icon: const Icon(Icons.refresh),
                   label: const Text('Retry'),
                 ),
+
               ],
             ),
           ),
@@ -169,8 +190,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
       if (!_navigatingToResults) {
         _navigatingToResults = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
-          if (mounted) {
-            context.replace('/quiz/$_quizId/results');
+          if (mounted && state.result != null) {
+            context.replace('/quiz/$_quizId/results', extra: {
+              'result': state.result,
+              'questions': quiz.questions,
+            });
           }
         });
       }

@@ -8,18 +8,24 @@ import 'core/theme/app_theme.dart';
 import 'core/providers/core_providers.dart';
 import 'providers/auth/auth_provider.dart';
 import 'providers/settings/settings_provider.dart';
+import 'package:cloud_functions/cloud_functions.dart';
+import 'package:flutter/foundation.dart';
 import 'firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
-  try {
-    await Firebase.initializeApp(
-      options: DefaultFirebaseOptions.currentPlatform,
-    );
-  } catch (e) {
-    debugPrint('Firebase init skipped: $e');
+  final options = DefaultFirebaseOptions.currentPlatform;
+  if (options != null) {
+    await Firebase.initializeApp(options: options);
+  } else {
+    await Firebase.initializeApp();
   }
+  
+  if (kDebugMode) {
+    FirebaseFunctions.instance.useFunctionsEmulator('localhost', 5001);
+  }
+  
   runApp(const ProviderScope(child: AIQuizMasterApp()));
 }
 

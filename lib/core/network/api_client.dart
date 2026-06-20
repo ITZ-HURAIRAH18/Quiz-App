@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../constants/app_constants.dart';
+import '../constants/api_constants.dart';
 import '../errors/exceptions.dart';
 
 class ApiClient {
@@ -12,7 +13,7 @@ class ApiClient {
   ApiClient(this._prefs) {
     _dio = Dio(
       BaseOptions(
-        baseUrl: 'https://us-central1-ai-quiz-master.cloudfunctions.net',
+        baseUrl: ApiConstants.cloudFunctionBaseUrl,
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 30),
         sendTimeout: const Duration(seconds: 20),

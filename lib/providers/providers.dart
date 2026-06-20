@@ -38,7 +38,7 @@ final storageServiceProvider = Provider<StorageService>((ref) {
 });
 
 final geminiServiceProvider = Provider<GeminiService>((ref) {
-  return GeminiService(httpClient: http.Client());
+  return GeminiService();
 });
 
 final authServiceProvider = Provider<AuthService>((ref) {

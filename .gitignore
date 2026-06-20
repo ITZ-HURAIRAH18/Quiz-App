@@ -37,6 +37,7 @@ migrate_working_dir/
 .env
 .env.local
 .env.production
+functions/.env
 
 # Android Firebase config (regenerate from Firebase Console)
 android/app/google-services.json
