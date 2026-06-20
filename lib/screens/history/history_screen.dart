@@ -9,7 +9,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/router/app_router.dart';
 import '../../models/quiz_result_model.dart';
 import '../../providers/providers.dart';
-import '../../core/utils/helpers.dart';
 
 enum HistoryFilter { all, recent, category }
 
@@ -41,12 +40,7 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
           ),
         ),
         centerTitle: true,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            onPressed: () {},
-          ),
-        ],
+        actions: [IconButton(icon: const Icon(Icons.search), onPressed: () {})],
       ),
       body: Column(
         children: [
@@ -71,12 +65,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
     switch (_selectedFilter) {
       case HistoryFilter.recent:
         final sevenDaysAgo = DateTime.now().subtract(const Duration(days: 7));
-        filtered = filtered.where((r) =>
-            r.completedAt != null && r.completedAt!.isAfter(sevenDaysAgo)).toList();
+        filtered = filtered
+            .where(
+              (r) =>
+                  r.completedAt != null && r.completedAt!.isAfter(sevenDaysAgo),
+            )
+            .toList();
         break;
       case HistoryFilter.category:
         if (_selectedCategory != null) {
-          filtered = filtered.where((r) => r.category == _selectedCategory).toList();
+          filtered = filtered
+              .where((r) => r.category == _selectedCategory)
+              .toList();
         }
         break;
       default:
@@ -87,41 +87,53 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
 
   Widget _buildSummaryStats() {
     final historyAsync = ref.watch(quizHistoryProvider);
-    return historyAsync.whenData((results) {
-      final total = results.length;
-      final avgScore = total > 0
-          ? results.fold(0.0, (sum, r) => sum + r.percentage) / total
-          : 0.0;
-      final bestScore = total > 0
-          ? results.fold(0.0, (max, r) => r.percentage > max ? r.percentage : max)
-          : 0.0;
-      final totalXp = results.fold(0, (sum, r) => sum + r.xpEarned);
+    return historyAsync.when(
+      loading: () => const SizedBox.shrink(),
+      error: (_, __) => const SizedBox.shrink(),
+      data: (results) {
+        final total = results.length;
+        final avgScore = total > 0
+            ? results.fold(0.0, (sum, r) => sum + r.percentage) / total
+            : 0.0;
+        final bestScore = total > 0
+            ? results.fold(
+                0.0,
+                (max, r) => r.percentage > max ? r.percentage : max,
+              )
+            : 0.0;
+        final totalXp = results.fold(0, (sum, r) => sum + r.xpEarned);
 
-      return Container(
-        padding: const EdgeInsets.all(16),
-        margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              AppColors.secondary,
-              AppColors.secondaryLight,
-            ],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
+        return Container(
+          padding: const EdgeInsets.all(16),
+          margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [AppColors.secondary, AppColors.secondaryLight],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+            borderRadius: BorderRadius.circular(16),
           ),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceAround,
-          children: [
-            _buildStatItem('Total', '$total', Icons.quiz_outlined),
-            _buildStatItem('Avg', '${avgScore.toStringAsFixed(0)}%', Icons.trending_up),
-            _buildStatItem('Best', '${bestScore.toStringAsFixed(0)}%', Icons.emoji_events),
-            _buildStatItem('XP', '$totalXp', Icons.star_outline),
-          ],
-        ),
-      );
-    }).maybeWhen(orElse: () => const SizedBox(), data: (_) => const SizedBox());
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _buildStatItem('Total', '$total', Icons.quiz_outlined),
+              _buildStatItem(
+                'Avg',
+                '${avgScore.toStringAsFixed(0)}%',
+                Icons.trending_up,
+              ),
+              _buildStatItem(
+                'Best',
+                '${bestScore.toStringAsFixed(0)}%',
+                Icons.emoji_events,
+              ),
+              _buildStatItem('XP', '$totalXp', Icons.star_outline),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Widget _buildStatItem(String label, String value, IconData icon) {
@@ -150,9 +162,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
   }
 
   Widget _buildFilterChips() {
-    final categories = ref.watch(quizHistoryProvider).whenData(
-      (results) => results.map((r) => r.category).toSet().toList()..sort(),
-    );
+    final categories = ref
+        .watch(quizHistoryProvider)
+        .whenData(
+          (results) => results.map((r) => r.category).toSet().toList()..sort(),
+        );
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -164,21 +178,32 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
             const SizedBox(width: 8),
             _buildFilterChip('Recent 7d', HistoryFilter.recent, null),
             const SizedBox(width: 8),
-            ...categories.whenData((cats) => cats.map((cat) => Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: _buildFilterChip(cat, HistoryFilter.category, cat),
-            ))).maybeWhen(
-              data: (widgets) => widgets,
-              orElse: () => <Widget>[],
-            ),
+            ...categories
+                .whenData(
+                  (cats) => cats.map(
+                    (cat) => Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: _buildFilterChip(cat, HistoryFilter.category, cat),
+                    ),
+                  ),
+                )
+                .maybeWhen(
+                  data: (widgets) => widgets,
+                  orElse: () => <Widget>[],
+                ),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildFilterChip(String label, HistoryFilter filter, String? category) {
-    final selected = _selectedFilter == filter &&
+  Widget _buildFilterChip(
+    String label,
+    HistoryFilter filter,
+    String? category,
+  ) {
+    final selected =
+        _selectedFilter == filter &&
         (filter != HistoryFilter.category || _selectedCategory == category);
     return FilterChip(
       label: Text(
@@ -228,30 +253,48 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 color: AppColors.error,
                 borderRadius: BorderRadius.circular(16),
               ),
-              child: const Icon(Icons.delete_outline, color: Colors.white, size: 28),
+              child: const Icon(
+                Icons.delete_outline,
+                color: Colors.white,
+                size: 28,
+              ),
             ),
             confirmDismiss: (_) async {
               return await showDialog<bool>(
                 context: context,
                 builder: (ctx) => AlertDialog(
-                  title: Text('Delete Result', style: GoogleFonts.poppins(fontWeight: FontWeight.w600)),
-                  content: Text('Are you sure you want to delete this quiz result?', style: GoogleFonts.inter()),
+                  title: Text(
+                    'Delete Result',
+                    style: GoogleFonts.poppins(fontWeight: FontWeight.w600),
+                  ),
+                  content: Text(
+                    'Are you sure you want to delete this quiz result?',
+                    style: GoogleFonts.inter(),
+                  ),
                   actions: [
                     TextButton(
                       onPressed: () => Navigator.of(ctx).pop(false),
-                      child: Text('Cancel', style: GoogleFonts.inter(color: AppColors.textSecondary)),
+                      child: Text(
+                        'Cancel',
+                        style: GoogleFonts.inter(
+                          color: AppColors.textSecondary,
+                        ),
+                      ),
                     ),
                     TextButton(
                       onPressed: () => Navigator.of(ctx).pop(true),
-                      child: Text('Delete', style: GoogleFonts.inter(color: AppColors.error)),
+                      child: Text(
+                        'Delete',
+                        style: GoogleFonts.inter(color: AppColors.error),
+                      ),
                     ),
                   ],
                 ),
               );
             },
             onDismissed: (_) {
-              ref.read(quizRepositoryProvider).deleteQuiz(result.id);
-              ref.refresh(quizHistoryProvider.future);
+              ref.read(quizRepositoryProvider).deleteQuizResult(result.id);
+              ref.invalidate(quizHistoryProvider);
             },
             child: _buildHistoryCard(result, isExpanded),
           );
@@ -324,9 +367,10 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                                 result.difficulty,
                                 result.difficulty == 'Beginner'
                                     ? AppColors.primary
-                                    : result.difficulty == 'Advanced' || result.difficulty == 'Expert'
-                                        ? AppColors.warning
-                                        : AppColors.info,
+                                    : result.difficulty == 'Advanced' ||
+                                          result.difficulty == 'Expert'
+                                    ? AppColors.warning
+                                    : AppColors.info,
                               ),
                             ],
                           ),
@@ -342,7 +386,9 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                           style: GoogleFonts.poppins(
                             fontSize: 22,
                             fontWeight: FontWeight.w700,
-                            color: isPassing ? AppColors.primary : AppColors.wrongRed,
+                            color: isPassing
+                                ? AppColors.primary
+                                : AppColors.wrongRed,
                           ),
                         ),
                         Text(
@@ -359,7 +405,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                 const SizedBox(height: 8),
                 Row(
                   children: [
-                    Icon(Icons.timer_outlined, size: 14, color: AppColors.textTertiary),
+                    Icon(
+                      Icons.timer_outlined,
+                      size: 14,
+                      color: AppColors.textTertiary,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       '${minutes}m ${seconds}s',
@@ -369,7 +419,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                       ),
                     ),
                     const SizedBox(width: 16),
-                    Icon(Icons.star_outline, size: 14, color: AppColors.warning),
+                    Icon(
+                      Icons.star_outline,
+                      size: 14,
+                      color: AppColors.warning,
+                    ),
                     const SizedBox(width: 4),
                     Text(
                       '+${result.xpEarned} XP',
@@ -396,13 +450,18 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                           icon: const Icon(Icons.visibility_outlined, size: 16),
                           label: Text(
                             'View Details',
-                            style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.primary,
                             side: const BorderSide(color: AppColors.primary),
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
                         ),
                       ),
@@ -410,18 +469,26 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
                       Expanded(
                         child: OutlinedButton.icon(
                           onPressed: () {
-                            context.push('/quiz/${result.quizId}', extra: result);
+                            context.push(
+                              '/quiz/${result.quizId}',
+                              extra: result,
+                            );
                           },
                           icon: const Icon(Icons.refresh, size: 16),
                           label: Text(
                             'Retake Quiz',
-                            style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w500,
+                            ),
                           ),
                           style: OutlinedButton.styleFrom(
                             foregroundColor: AppColors.textSecondary,
                             side: const BorderSide(color: AppColors.outline),
                             padding: const EdgeInsets.symmetric(vertical: 10),
-                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
                           ),
                         ),
                       ),
@@ -519,7 +586,11 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.quiz_outlined, size: 80, color: AppColors.textTertiary.withValues(alpha: 0.4)),
+            Icon(
+              Icons.quiz_outlined,
+              size: 80,
+              color: AppColors.textTertiary.withValues(alpha: 0.4),
+            ),
             const SizedBox(height: 20),
             Text(
               'No quizzes yet',
@@ -545,8 +616,13 @@ class _HistoryScreenState extends ConsumerState<HistoryScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 24,
+                  vertical: 14,
+                ),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ],

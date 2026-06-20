@@ -1,4 +1,3 @@
-import 'package:cloud_firestore/cloud_firestore.dart' as fs;
 import 'package:uuid/uuid.dart';
 
 import '../core/constants/app_constants.dart';
@@ -17,8 +16,8 @@ class QuizRepository {
   QuizRepository({
     required GeminiService geminiService,
     required FirestoreService firestoreService,
-  })  : _geminiService = geminiService,
-        _firestoreService = firestoreService;
+  }) : _geminiService = geminiService,
+       _firestoreService = firestoreService;
 
   List<Map<String, String>> getCategories() {
     return AppConstants.categories;
@@ -110,18 +109,21 @@ class QuizRepository {
     }
   }
 
-  Future<Either<Failure, List<QuizResultModel>>> getQuizHistory(String userId) async {
+  Future<Either<Failure, List<QuizResultModel>>> getQuizHistory(
+    String userId,
+  ) async {
     try {
       final docs = await _firestoreService.getCollection(
         'results',
         queries: [QueryFilter(field: 'userId', value: userId)],
-        orderBy: 'completedAt',
-        descending: true,
       );
 
-      final results = docs
-          .map((doc) => QuizResultModel.fromJson(doc))
-          .toList();
+      final results = docs.map((doc) => QuizResultModel.fromJson(doc)).toList()
+        ..sort((a, b) {
+          final aDate = a.completedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+          final bDate = b.completedAt ?? DateTime.fromMillisecondsSinceEpoch(0);
+          return bDate.compareTo(aDate);
+        });
 
       return Right(results);
     } catch (e, s) {
@@ -134,7 +136,9 @@ class QuizRepository {
     }
   }
 
-  Future<Either<Failure, QuizResultModel?>> getQuizResult(String resultId) async {
+  Future<Either<Failure, QuizResultModel?>> getQuizResult(
+    String resultId,
+  ) async {
     try {
       final doc = await _firestoreService.getDocument('results', resultId);
       if (!doc.exists) return const Right(null);
@@ -181,6 +185,20 @@ class QuizRepository {
     }
   }
 
+  Future<Either<Failure, void>> deleteQuizResult(String resultId) async {
+    try {
+      await _firestoreService.deleteDocument('results', resultId);
+      return const Right(null);
+    } catch (e, s) {
+      return Left(
+        DatabaseFailure(
+          message: 'Failed to delete result: ${e.toString()}',
+          stackTrace: s,
+        ),
+      );
+    }
+  }
+
   Future<void> _cacheQuiz(QuizModel quiz) async {
     try {
       await _firestoreService.setDocument('quizzes', quiz.id, quiz.toJson());
@@ -189,10 +207,14 @@ class QuizRepository {
 
   int _calculateTimeLimit(int questionCount, String difficulty) {
     int baseMinutes = 1;
-    if (questionCount <= 10) baseMinutes = 5;
-    else if (questionCount <= 20) baseMinutes = 10;
-    else if (questionCount <= 30) baseMinutes = 15;
-    else baseMinutes = 25;
+    if (questionCount <= 10)
+      baseMinutes = 5;
+    else if (questionCount <= 20)
+      baseMinutes = 10;
+    else if (questionCount <= 30)
+      baseMinutes = 15;
+    else
+      baseMinutes = 25;
 
     switch (difficulty.toLowerCase()) {
       case 'beginner':

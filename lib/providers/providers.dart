@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/quiz_result_model.dart';
@@ -59,9 +58,7 @@ final leaderboardRepositoryProvider = Provider<LeaderboardRepository>((ref) {
 });
 
 final badgeRepositoryProvider = Provider<BadgeRepository>((ref) {
-  return BadgeRepository(
-    firestoreService: ref.read(firestoreServiceProvider),
-  );
+  return BadgeRepository(firestoreService: ref.read(firestoreServiceProvider));
 });
 
 final userRepositoryProvider = Provider<UserRepository>((ref) {
@@ -105,7 +102,7 @@ final quizHistoryProvider = FutureProvider<List<QuizResultModel>>((ref) async {
   if (userId == null) return [];
   final repo = ref.read(quizRepositoryProvider);
   final result = await repo.getQuizHistory(userId);
-  return result.fold((l) => [], (r) => r);
+  return result.fold((l) => throw Exception(l.message), (r) => r);
 });
 
 enum LeaderboardPeriod { global, weekly, monthly }

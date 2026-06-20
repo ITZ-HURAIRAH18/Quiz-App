@@ -135,18 +135,12 @@ class _TimerWidgetState extends State<TimerWidget>
             decoration: BoxDecoration(
               color: _timerColor.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
-              border: Border.all(
-                color: _timerColor.withValues(alpha: 0.3),
-              ),
+              border: Border.all(color: _timerColor.withValues(alpha: 0.3)),
             ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  Icons.timer_outlined,
-                  size: 18,
-                  color: _timerColor,
-                ),
+                Icon(Icons.timer_outlined, size: 18, color: _timerColor),
                 const SizedBox(width: 6),
                 Text(
                   _timeText,
@@ -191,5 +185,3 @@ class _TimerWidgetState extends State<TimerWidget>
     );
   }
 }
-
-

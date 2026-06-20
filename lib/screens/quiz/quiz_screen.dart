@@ -79,7 +79,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
   void _syncTimer() {
     final state = ref.read(quizSessionProvider(_quizId));
-    if (state == null) return;
     final quiz = state.quiz;
     if (quiz == null) return;
     if (_remainingSeconds <= 0 && state.remainingSeconds > 0) {
@@ -88,8 +87,12 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   }
 
   bool _navigatingToResults = false;
+  bool _hasSubmitted = false;
 
   void _autoSubmit() {
+    if (_hasSubmitted) return;
+    _hasSubmitted = true;
+    _timerTicker?.cancel();
     ref.read(quizSessionProvider(_quizId).notifier).submitQuiz();
   }
 
@@ -124,11 +127,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
       _initialized = true;
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
-        final extra = GoRouterState.of(context).extra as Map<String, dynamic>?;
-        if (extra != null && extra.containsKey('quiz')) {
-          ref.read(quizSessionProvider(_quizId).notifier).setQuiz(
-            extra['quiz'] as QuizModel,
-          );
+        final rawExtra = GoRouterState.of(context).extra;
+        if (rawExtra is Map<String, dynamic> && rawExtra['quiz'] is QuizModel) {
+          ref
+              .read(quizSessionProvider(_quizId).notifier)
+              .setQuiz(rawExtra['quiz'] as QuizModel);
         } else {
           ref.read(quizSessionProvider(_quizId).notifier).loadQuiz(_quizId);
         }
@@ -136,9 +139,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
     }
 
     if (state.isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (state.error != null) {
@@ -150,7 +151,11 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(Icons.error_outline, size: 56, color: AppColors.error),
+                const Icon(
+                  Icons.error_outline,
+                  size: 56,
+                  color: AppColors.error,
+                ),
                 const SizedBox(height: 16),
                 Text(
                   'Failed to load quiz',
@@ -171,7 +176,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                   icon: const Icon(Icons.refresh),
                   label: const Text('Retry'),
                 ),
-
               ],
             ),
           ),
@@ -181,8 +185,43 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
     final quiz = state.quiz;
     if (quiz == null) {
-      return const Scaffold(
-        body: Center(child: Text('Quiz not found')),
+      return const Scaffold(body: Center(child: Text('Quiz not found')));
+    }
+
+    if (quiz.questions.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Quiz')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.quiz_outlined,
+                  size: 56,
+                  color: AppColors.textTertiary,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'No questions available',
+                  style: context.textTheme.titleLarge,
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Create a new quiz and try again.',
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton.icon(
+                  onPressed: () => context.go('/quiz/create'),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Create Quiz'),
+                ),
+              ],
+            ),
+          ),
+        ),
       );
     }
 
@@ -191,16 +230,14 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
         _navigatingToResults = true;
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (mounted && state.result != null) {
-            context.replace('/quiz/$_quizId/results', extra: {
-              'result': state.result,
-              'questions': quiz.questions,
-            });
+            context.replace(
+              '/quiz/$_quizId/results',
+              extra: {'result': state.result, 'questions': quiz.questions},
+            );
           }
         });
       }
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
 
     if (_remainingSeconds <= 0 && state.remainingSeconds > 0) {
@@ -219,7 +256,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
         _onWillPop().then((shouldPop) {
-          if (shouldPop && mounted) {
+          if (shouldPop && context.mounted) {
             Navigator.of(context).pop();
           }
         });
@@ -228,10 +265,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
         appBar: _buildAppBar(quiz.category, currentIndex, questions.length),
         body: Column(
           children: [
-            _TimerBar(
-              progress: progress,
-              remainingSeconds: _remainingSeconds,
-            ),
+            _TimerBar(progress: progress, remainingSeconds: _remainingSeconds),
             Expanded(
               child: _QuestionArea(
                 pageController: _pageController,
@@ -301,7 +335,10 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
   }
 
   PreferredSizeWidget _buildAppBar(
-      String category, int currentIndex, int total) {
+    String category,
+    int currentIndex,
+    int total,
+  ) {
     final minutes = (_remainingSeconds ~/ 60).toString().padLeft(2, '0');
     final seconds = (_remainingSeconds % 60).toString().padLeft(2, '0');
     final isLowTime = _remainingSeconds <= 30;
@@ -369,9 +406,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
       context: context,
       builder: (ctx) => Dialog(
         insetPadding: const EdgeInsets.symmetric(horizontal: 24),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         child: Container(
           padding: const EdgeInsets.all(20),
           constraints: const BoxConstraints(maxHeight: 400),
@@ -403,8 +438,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                 child: GridView.builder(
                   shrinkWrap: true,
                   physics: const BouncingScrollPhysics(),
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 5,
                     mainAxisSpacing: 8,
                     crossAxisSpacing: 8,
@@ -412,7 +446,6 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
                   ),
                   itemCount: questions.length,
                   itemBuilder: (context, index) {
-                    final q = questions[index];
                     final isCurrent = index == currentIndex;
                     final isAnswered = state.answers.containsKey(index);
                     final isMarked = state.markedQuestions.contains(index);
@@ -488,7 +521,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
 
   void _showSubmitConfirmDialog() {
     final state = ref.read(quizSessionProvider(_quizId));
-    if (state == null || state.quiz == null) return;
+    if (state.quiz == null) return;
 
     final answered = state.answers.length;
     final total = state.quiz!.questions.length;
@@ -497,9 +530,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(20),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: const Text('Submit Quiz?'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -522,10 +553,7 @@ class _QuizScreenState extends ConsumerState<QuizScreen>
               const SizedBox(height: 8),
               const Text(
                 'Unanswered questions will be marked as skipped.',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: AppColors.textTertiary,
-                ),
+                style: TextStyle(fontSize: 12, color: AppColors.textTertiary),
               ),
             ],
           ],
@@ -573,10 +601,7 @@ class _SubmitStatRow extends StatelessWidget {
       children: [
         Text(
           label,
-          style: const TextStyle(
-            fontSize: 14,
-            color: AppColors.textSecondary,
-          ),
+          style: const TextStyle(fontSize: 14, color: AppColors.textSecondary),
         ),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
@@ -602,10 +627,7 @@ class _TimerBar extends StatelessWidget {
   final double progress;
   final int remainingSeconds;
 
-  const _TimerBar({
-    required this.progress,
-    required this.remainingSeconds,
-  });
+  const _TimerBar({required this.progress, required this.remainingSeconds});
 
   @override
   Widget build(BuildContext context) {
@@ -695,10 +717,7 @@ class _QuestionNumberIndicator extends StatelessWidget {
   final int current;
   final int total;
 
-  const _QuestionNumberIndicator({
-    required this.current,
-    required this.total,
-  });
+  const _QuestionNumberIndicator({required this.current, required this.total});
 
   @override
   Widget build(BuildContext context) {
@@ -808,10 +827,7 @@ class _OptionButtonState extends State<_OptionButton>
             widget.onTap();
           },
           onTapCancel: () => _scaleController.reverse(),
-          child: Transform.scale(
-            scale: _scaleAnimation.value,
-            child: child,
-          ),
+          child: Transform.scale(scale: _scaleAnimation.value, child: child),
         );
       },
       child: AnimatedContainer(
@@ -911,78 +927,57 @@ class _BottomBar extends StatelessWidget {
       ),
       decoration: const BoxDecoration(
         color: AppColors.background,
-        border: Border(
-          top: BorderSide(color: AppColors.outlineVariant),
-        ),
+        border: Border(top: BorderSide(color: AppColors.outlineVariant)),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          _BarButton(
-            icon: Icons.chevron_left_rounded,
-            label: 'Prev',
-            onTap: currentIndex > 0 ? onPrevious : null,
-          ),
-          Container(
-            width: 1,
-            height: 28,
-            color: AppColors.outlineVariant,
-          ),
-          _BarButton(
-            icon: isQuestionMarked
-                ? Icons.flag_rounded
-                : Icons.flag_outlined,
-            label: 'Review',
-            iconColor: isQuestionMarked
-                ? AppColors.warning
-                : AppColors.textTertiary,
-            onTap: onMarkForReview,
-          ),
-          Container(
-            width: 1,
-            height: 28,
-            color: AppColors.outlineVariant,
-          ),
-          _BarButton(
-            icon: Icons.skip_next_rounded,
-            label: 'Skip',
-            onTap: onSkip,
-          ),
-          Container(
-            width: 1,
-            height: 28,
-            color: AppColors.outlineVariant,
-          ),
-          _BarButton(
-            icon: Icons.chevron_right_rounded,
-            label: 'Next',
-            onTap:
-                currentIndex < totalQuestions - 1 ? onNext : null,
-          ),
-          Container(
-            width: 1,
-            height: 28,
-            color: AppColors.outlineVariant,
-          ),
-          _BarButton(
-            icon: Icons.grid_view_rounded,
-            label: 'Grid',
-            onTap: onOpenNavigator,
-          ),
-          if (isLastQuestion) ...[
-            Container(
-              width: 1,
-              height: 28,
-              color: AppColors.outlineVariant,
-            ),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
             _BarButton(
-              icon: Icons.check_circle_rounded,
-              label: 'Submit',
-              iconColor: AppColors.primary,
-              onTap: onSubmit,
+              icon: Icons.chevron_left_rounded,
+              label: 'Prev',
+              onTap: currentIndex > 0 ? onPrevious : null,
             ),
+            Container(width: 1, height: 28, color: AppColors.outlineVariant),
+            _BarButton(
+              icon: isQuestionMarked ? Icons.flag_rounded : Icons.flag_outlined,
+              label: 'Review',
+              iconColor: isQuestionMarked
+                  ? AppColors.warning
+                  : AppColors.textTertiary,
+              onTap: onMarkForReview,
+            ),
+            Container(width: 1, height: 28, color: AppColors.outlineVariant),
+            _BarButton(
+              icon: Icons.skip_next_rounded,
+              label: 'Skip',
+              onTap: onSkip,
+            ),
+            Container(width: 1, height: 28, color: AppColors.outlineVariant),
+            _BarButton(
+              icon: Icons.chevron_right_rounded,
+              label: 'Next',
+              onTap: currentIndex < totalQuestions - 1 ? onNext : null,
+            ),
+            Container(width: 1, height: 28, color: AppColors.outlineVariant),
+            _BarButton(
+              icon: Icons.grid_view_rounded,
+              label: 'Grid',
+              onTap: onOpenNavigator,
+            ),
+            if (isLastQuestion) ...[
+              Container(width: 1, height: 28, color: AppColors.outlineVariant),
+              _BarButton(
+                icon: Icons.check_circle_rounded,
+                label: 'Submit',
+                iconColor: AppColors.primary,
+                onTap: onSubmit,
+              ),
+            ],
           ],
-        ],
+        ),
       ),
     );
   }
@@ -1017,10 +1012,9 @@ class _BarButton extends StatelessWidget {
               Icon(
                 icon,
                 size: 20,
-                color: iconColor ??
-                    (isActive
-                        ? AppColors.textPrimary
-                        : AppColors.textTertiary),
+                color:
+                    iconColor ??
+                    (isActive ? AppColors.textPrimary : AppColors.textTertiary),
               ),
               const SizedBox(height: 2),
               Text(
@@ -1046,15 +1040,14 @@ class _NavigatorLegend extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      runSpacing: 6,
+      spacing: 10,
       children: [
         _LegendDot(color: AppColors.info, label: 'Current'),
-        const SizedBox(width: 12),
         _LegendDot(color: AppColors.success, label: 'Answered'),
-        const SizedBox(width: 12),
         _LegendDot(color: AppColors.warning, label: 'Marked'),
-        const SizedBox(width: 12),
         _LegendDot(color: AppColors.surfaceVariant, label: 'Unanswered'),
       ],
     );

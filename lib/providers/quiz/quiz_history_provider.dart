@@ -1,6 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/errors/failure.dart';
 import '../../models/quiz_result_model.dart';
 import '../providers.dart';
 import '../../repositories/quiz_repository.dart';
@@ -37,26 +36,19 @@ class QuizHistoryState {
 class QuizHistoryNotifier extends StateNotifier<QuizHistoryState> {
   final QuizRepository _quizRepository;
 
-  QuizHistoryNotifier({
-    required QuizRepository quizRepository,
-  }) : _quizRepository = quizRepository,
-       super(const QuizHistoryState());
+  QuizHistoryNotifier({required QuizRepository quizRepository})
+    : _quizRepository = quizRepository,
+      super(const QuizHistoryState());
 
   Future<void> loadHistory(String userId) async {
     state = state.copyWith(isLoading: true, clearError: true);
     final result = await _quizRepository.getQuizHistory(userId);
     if (result.isRight) {
       final results = result.right;
-      state = state.copyWith(
-        results: results,
-        isLoading: false,
-      );
+      state = state.copyWith(results: results, isLoading: false);
     } else {
       final failure = result.left;
-      state = state.copyWith(
-        isLoading: false,
-        error: failure.message,
-      );
+      state = state.copyWith(isLoading: false, error: failure.message);
     }
   }
 
@@ -65,22 +57,16 @@ class QuizHistoryNotifier extends StateNotifier<QuizHistoryState> {
     final result = await _quizRepository.getQuizResult(resultId);
     if (result.isRight) {
       final selectedResult = result.right;
-      state = state.copyWith(
-        selectedResult: selectedResult,
-        isLoading: false,
-      );
+      state = state.copyWith(selectedResult: selectedResult, isLoading: false);
     } else {
       final failure = result.left;
-      state = state.copyWith(
-        isLoading: false,
-        error: failure.message,
-      );
+      state = state.copyWith(isLoading: false, error: failure.message);
     }
   }
 
   Future<void> deleteResult(String resultId) async {
     state = state.copyWith(isLoading: true, clearError: true);
-    final result = await _quizRepository.deleteQuiz(resultId);
+    final result = await _quizRepository.deleteQuizResult(resultId);
     if (result.isRight) {
       state = state.copyWith(
         isLoading: false,
@@ -91,18 +77,16 @@ class QuizHistoryNotifier extends StateNotifier<QuizHistoryState> {
       );
     } else {
       final failure = result.left;
-      state = state.copyWith(
-        isLoading: false,
-        error: failure.message,
-      );
+      state = state.copyWith(isLoading: false, error: failure.message);
     }
   }
 }
 
 final quizHistoryStateProvider =
-    StateNotifierProvider.autoDispose<QuizHistoryNotifier, QuizHistoryState>(
-        (ref) {
-  return QuizHistoryNotifier(
-    quizRepository: ref.read(quizRepositoryProvider),
-  );
-});
+    StateNotifierProvider.autoDispose<QuizHistoryNotifier, QuizHistoryState>((
+      ref,
+    ) {
+      return QuizHistoryNotifier(
+        quizRepository: ref.read(quizRepositoryProvider),
+      );
+    });

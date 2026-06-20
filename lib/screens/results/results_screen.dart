@@ -6,16 +6,13 @@ import 'package:go_router/go_router.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:lottie/lottie.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/theme/app_colors.dart';
 import '../../core/router/app_router.dart';
 import '../../models/quiz_result_model.dart';
 import '../../models/question_model.dart';
-import '../../services/gemini/gemini_service.dart';
 import '../../providers/providers.dart';
-import '../../core/utils/helpers.dart';
 
 class ResultsScreen extends ConsumerStatefulWidget {
   final QuizResultModel result;
@@ -32,7 +29,7 @@ class ResultsScreen extends ConsumerStatefulWidget {
 }
 
 class _ResultsScreenState extends ConsumerState<ResultsScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late AnimationController _scoreController;
   late Animation<double> _scoreAnimation;
   late AnimationController _xpController;
@@ -92,7 +89,12 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         widget.result.totalQuestions,
         widget.result.id,
       );
-      if (mounted) setState(() { _feedback = feedback; _loadingFeedback = false; });
+      if (mounted) {
+        setState(() {
+          _feedback = feedback;
+          _loadingFeedback = false;
+        });
+      }
     } catch (_) {
       if (mounted) setState(() => _loadingFeedback = false);
     }
@@ -106,12 +108,18 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
 
   Color get _gradeColor {
     switch (widget.result.grade) {
-      case 'A': return AppColors.primary;
-      case 'B': return AppColors.info;
-      case 'C': return AppColors.warning;
-      case 'D': return AppColors.bronze;
-      case 'F': return AppColors.error;
-      default: return AppColors.textSecondary;
+      case 'A':
+        return AppColors.primary;
+      case 'B':
+        return AppColors.info;
+      case 'C':
+        return AppColors.warning;
+      case 'D':
+        return AppColors.bronze;
+      case 'F':
+        return AppColors.error;
+      default:
+        return AppColors.textSecondary;
     }
   }
 
@@ -119,6 +127,48 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
   Widget build(BuildContext context) {
     final result = widget.result;
     final percentage = result.percentage;
+
+    if (result.id.isEmpty || result.totalQuestions <= 0) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Results')),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.assessment_outlined,
+                  size: 56,
+                  color: AppColors.textTertiary,
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Result not available',
+                  style: GoogleFonts.poppins(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Please complete a quiz again to see your result.',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(color: AppColors.textSecondary),
+                ),
+                const SizedBox(height: 24),
+                ElevatedButton.icon(
+                  onPressed: () => context.go('/quiz/create'),
+                  icon: const Icon(Icons.add),
+                  label: const Text('Create Quiz'),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -153,10 +203,17 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
           ),
           if (_showConfetti)
             Positioned.fill(
-              child: Lottie.network(
-                'https://assets5.lottiefiles.com/packages/lf20_u4yrau.json',
-                repeat: false,
-                fit: BoxFit.cover,
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: RadialGradient(
+                      colors: [
+                        AppColors.primary.withAlpha(45),
+                        Colors.transparent,
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
           if (_showBadgeNotification)
@@ -196,15 +253,15 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
               final animatedPercent = _scoreAnimation.value * percentage;
               return CircularPercentIndicator(
                 radius: 72,
-                percent: animatedPercent / 100,
+                percent: (animatedPercent / 100).clamp(0.0, 1.0),
                 lineWidth: 10,
                 animation: false,
                 circularStrokeCap: CircularStrokeCap.round,
                 progressColor: percentage >= 60
                     ? AppColors.primary
                     : percentage >= 40
-                        ? AppColors.warning
-                        : AppColors.error,
+                    ? AppColors.warning
+                    : AppColors.error,
                 backgroundColor: AppColors.surfaceVariant,
                 center: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -270,8 +327,8 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                   grade == 'A' || grade == 'B'
                       ? Icons.emoji_events
                       : grade == 'C'
-                          ? Icons.sentiment_satisfied
-                          : Icons.sentiment_dissatisfied,
+                      ? Icons.sentiment_satisfied
+                      : Icons.sentiment_dissatisfied,
                   color: _gradeColor,
                   size: 20,
                 ),
@@ -309,25 +366,67 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
           const SizedBox(height: 12),
           Row(
             children: [
-              Expanded(child: _buildStatCard('Total', '${result.totalQuestions}', AppColors.textSecondary, Icons.quiz_outlined)),
+              Expanded(
+                child: _buildStatCard(
+                  'Total',
+                  '${result.totalQuestions}',
+                  AppColors.textSecondary,
+                  Icons.quiz_outlined,
+                ),
+              ),
               const SizedBox(width: 8),
-              Expanded(child: _buildStatCard('Correct', '${result.correctCount}', AppColors.correctGreen, Icons.check_circle_outline)),
+              Expanded(
+                child: _buildStatCard(
+                  'Correct',
+                  '${result.correctCount}',
+                  AppColors.correctGreen,
+                  Icons.check_circle_outline,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: _buildStatCard('Wrong', '${result.wrongCount}', AppColors.wrongRed, Icons.cancel_outlined)),
+              Expanded(
+                child: _buildStatCard(
+                  'Wrong',
+                  '${result.wrongCount}',
+                  AppColors.wrongRed,
+                  Icons.cancel_outlined,
+                ),
+              ),
               const SizedBox(width: 8),
-              Expanded(child: _buildStatCard('Skipped', '${result.skippedCount}', AppColors.textTertiary, Icons.skip_next)),
+              Expanded(
+                child: _buildStatCard(
+                  'Skipped',
+                  '${result.skippedCount}',
+                  AppColors.textTertiary,
+                  Icons.skip_next,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),
           Row(
             children: [
-              Expanded(child: _buildStatCard('Percentage', '${result.percentage.toStringAsFixed(1)}%', AppColors.info, Icons.pie_chart_outline)),
+              Expanded(
+                child: _buildStatCard(
+                  'Percentage',
+                  '${result.percentage.toStringAsFixed(1)}%',
+                  AppColors.info,
+                  Icons.pie_chart_outline,
+                ),
+              ),
               const SizedBox(width: 8),
-              Expanded(child: _buildStatCard('XP Earned', '+${result.xpEarned}', AppColors.primary, Icons.star_outline)),
+              Expanded(
+                child: _buildStatCard(
+                  'XP Earned',
+                  '+${result.xpEarned}',
+                  AppColors.primary,
+                  Icons.star_outline,
+                ),
+              ),
             ],
           ),
         ],
@@ -335,7 +434,12 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
     ).animate().fadeIn(delay: 500.ms, duration: 400.ms);
   }
 
-  Widget _buildStatCard(String label, String value, Color color, IconData icon) {
+  Widget _buildStatCard(
+    String label,
+    String value,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
@@ -421,7 +525,14 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
     ).animate().fadeIn(delay: 700.ms, duration: 400.ms);
   }
 
-  Widget _buildPerformanceChart(QuizResultModel result, List<QuestionModel> questions) {
+  Widget _buildPerformanceChart(
+    QuizResultModel result,
+    List<QuestionModel> questions,
+  ) {
+    if (questions.isEmpty) {
+      return const SizedBox.shrink();
+    }
+
     final categoryData = <String, int>{};
     for (final q in questions) {
       final cat = result.category;
@@ -455,7 +566,7 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
               child: BarChart(
                 BarChartData(
                   alignment: BarChartAlignment.spaceAround,
-                  maxY: widget.questions.length.toDouble(),
+                  maxY: max(1, widget.questions.length).toDouble(),
                   barTouchData: BarTouchData(enabled: true),
                   titlesData: FlTitlesData(
                     show: true,
@@ -464,14 +575,18 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                         showTitles: true,
                         getTitlesWidget: (value, meta) {
                           final keys = categoryData.keys.toList();
-                          if (value.toInt() >= 0 && value.toInt() < keys.length) {
+                          if (value.toInt() >= 0 &&
+                              value.toInt() < keys.length) {
                             return Padding(
                               padding: const EdgeInsets.only(top: 8),
                               child: Text(
                                 keys[value.toInt()].length > 4
                                     ? '${keys[value.toInt()].substring(0, 4)}..'
                                     : keys[value.toInt()],
-                                style: GoogleFonts.inter(fontSize: 9, color: AppColors.textTertiary),
+                                style: GoogleFonts.inter(
+                                  fontSize: 9,
+                                  color: AppColors.textTertiary,
+                                ),
                               ),
                             );
                           }
@@ -480,24 +595,38 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                       ),
                     ),
                     leftTitles: AxisTitles(
-                      sideTitles: SideTitles(showTitles: true, reservedSize: 28, getTitlesWidget: (value, meta) {
-                        return Text('${value.toInt()}', style: GoogleFonts.inter(fontSize: 10, color: AppColors.textTertiary));
-                      }),
+                      sideTitles: SideTitles(
+                        showTitles: true,
+                        reservedSize: 28,
+                        getTitlesWidget: (value, meta) {
+                          return Text(
+                            '${value.toInt()}',
+                            style: GoogleFonts.inter(
+                              fontSize: 10,
+                              color: AppColors.textTertiary,
+                            ),
+                          );
+                        },
+                      ),
                     ),
-                    topTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
-                    rightTitles: AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                    topTitles: AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
+                    rightTitles: AxisTitles(
+                      sideTitles: SideTitles(showTitles: false),
+                    ),
                   ),
                   gridData: FlGridData(
                     show: true,
                     drawVerticalLine: false,
                     horizontalInterval: 1,
-                    getDrawingHorizontalLine: (value) => FlLine(
-                      color: AppColors.outlineVariant,
-                      strokeWidth: 1,
-                    ),
+                    getDrawingHorizontalLine: (value) =>
+                        FlLine(color: AppColors.outlineVariant, strokeWidth: 1),
                   ),
                   borderData: FlBorderData(show: false),
-                  barGroups: categoryData.entries.toList().asMap().entries.map((entry) {
+                  barGroups: categoryData.entries.toList().asMap().entries.map((
+                    entry,
+                  ) {
                     final correct = max(0, entry.value.value);
                     final wrong = max(0, -entry.value.value);
                     return BarChartGroupData(
@@ -590,7 +719,11 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.auto_awesome, color: AppColors.primary, size: 18),
+                      Icon(
+                        Icons.auto_awesome,
+                        color: AppColors.primary,
+                        size: 18,
+                      ),
                       const SizedBox(width: 8),
                       Text(
                         'Gemini Analysis',
@@ -643,7 +776,11 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                 color: AppColors.primary,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.emoji_events, color: Colors.white, size: 28),
+              child: const Icon(
+                Icons.emoji_events,
+                color: Colors.white,
+                size: 28,
+              ),
             ),
             const SizedBox(width: 12),
             Expanded(
@@ -663,14 +800,20 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                     'Great work! Keep it up!',
                     style: GoogleFonts.inter(
                       fontSize: 12,
-                      color: AppColors.onPrimaryContainer.withValues(alpha: 0.7),
+                      color: AppColors.onPrimaryContainer.withValues(
+                        alpha: 0.7,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
             IconButton(
-              icon: Icon(Icons.close, color: AppColors.onPrimaryContainer, size: 20),
+              icon: Icon(
+                Icons.close,
+                color: AppColors.onPrimaryContainer,
+                size: 20,
+              ),
               onPressed: () => setState(() => _showBadgeNotification = false),
             ),
           ],
@@ -687,17 +830,16 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
           SizedBox(
             width: double.infinity,
             child: ElevatedButton.icon(
-              onPressed: () => context.push('/quiz/${widget.result.quizId}/review', extra: {
-                'result': widget.result,
-                'questions': widget.questions,
-              }),
+              onPressed: _showReviewSheet,
               icon: const Icon(Icons.rate_review_outlined),
               label: const Text('Review Answers'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
@@ -705,17 +847,22 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(
-              onPressed: () => context.go('/quiz/create', extra: {
-                'category': widget.result.category,
-                'difficulty': widget.result.difficulty,
-              }),
+              onPressed: () => context.go(
+                '/quiz/create',
+                extra: {
+                  'category': widget.result.category,
+                  'difficulty': widget.result.difficulty,
+                },
+              ),
               icon: const Icon(Icons.refresh),
               label: const Text('Retake Quiz'),
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.primary,
                 side: const BorderSide(color: AppColors.primary),
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
@@ -730,7 +877,9 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
                 foregroundColor: AppColors.textSecondary,
                 side: BorderSide(color: AppColors.outline),
                 padding: const EdgeInsets.symmetric(vertical: 14),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
             ),
           ),
@@ -750,5 +899,99 @@ class _ResultsScreenState extends ConsumerState<ResultsScreen>
         ],
       ),
     ).animate().fadeIn(delay: 1300.ms, duration: 400.ms);
+  }
+
+  void _showReviewSheet() {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) {
+        return SafeArea(
+          child: DraggableScrollableSheet(
+            expand: false,
+            initialChildSize: 0.85,
+            minChildSize: 0.4,
+            maxChildSize: 0.95,
+            builder: (context, controller) {
+              return ListView.separated(
+                controller: controller,
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                itemCount: widget.questions.length + 1,
+                separatorBuilder: (_, __) => const SizedBox(height: 12),
+                itemBuilder: (context, index) {
+                  if (index == 0) {
+                    return Text(
+                      'Review Answers',
+                      style: GoogleFonts.poppins(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
+                    );
+                  }
+
+                  final question = widget.questions[index - 1];
+                  final answer = widget.result.answers[question.id] ?? '';
+                  final isCorrect = answer == question.correctAnswer;
+                  final isSkipped = answer.isEmpty;
+                  final color = isSkipped
+                      ? AppColors.warning
+                      : isCorrect
+                      ? AppColors.success
+                      : AppColors.error;
+
+                  return Container(
+                    padding: const EdgeInsets.all(14),
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(color: AppColors.outlineVariant),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${index}. ${question.question}',
+                          style: GoogleFonts.inter(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: AppColors.textPrimary,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        Text(
+                          'Your answer: ${isSkipped ? 'Skipped' : answer}',
+                          style: GoogleFonts.inter(fontSize: 13, color: color),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Correct answer: ${question.correctAnswer}',
+                          style: GoogleFonts.inter(
+                            fontSize: 13,
+                            color: AppColors.success,
+                          ),
+                        ),
+                        if (question.explanation.isNotEmpty) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            question.explanation,
+                            style: GoogleFonts.inter(
+                              fontSize: 12,
+                              color: AppColors.textSecondary,
+                              height: 1.4,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
+                  );
+                },
+              );
+            },
+          ),
+        );
+      },
+    );
   }
 }
